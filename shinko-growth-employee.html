@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心幸グロース｜従業員</title>
+<link rel="icon" href="images/favicon.jpg" type="image/jpeg">
+<link rel="stylesheet" href="css/documents-page.css">
+<link rel="stylesheet" href="css/evaluation-system.css">
+<link rel="stylesheet" href="css/shinko-growth-employee.css">
+</head>
+<body>
+
+<!-- ========== LOGIN ========== -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon"><img src="images/favicon.jpg" alt="心幸グロース"></div>
+      <div class="logo-text">心幸グロース</div>
+    </div>
+
+    <div class="form-group">
+      <label>企業ID</label>
+      <input type="text" id="company-id" placeholder="例：shinko-001" value="shinko-001">
+    </div>
+    <div class="form-group">
+      <label>社員番号</label>
+      <input type="text" id="employee-id" placeholder="例：1001" value="1001">
+    </div>
+    <div class="form-group">
+      <label>パスワード</label>
+      <input type="password" id="password" placeholder="パスワードを入力" value="1001">
+    </div>
+    <button class="login-btn" onclick="doLogin()">ログイン</button>
+    <p class="login-hint">※ サンプルシステムのため認証は省略されています</p>
+  </div>
+</div>
+
+<!-- ========== MAIN APP ========== -->
+<div id="app-screen">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img src="images/favicon.jpg" alt="" class="sidebar-brand-logo">
+        <div>
+          <div class="brand-name">サンプル株式会社</div>
+          <div class="brand-sub">心幸グロース</div>
+        </div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-main-nav">
+      <div class="nav-item active" onclick="showPage('dashboard', this)">
+        <span class="nav-icon">🏠</span> ダッシュボード
+      </div>
+      <div class="nav-item" onclick="showPage('kpi', this)">
+        <span class="nav-icon">🎯</span> KGI・KPI
+      </div>
+      <div class="nav-item" onclick="showPage('notices', this)">
+        <span class="nav-icon">📢</span> お知らせ
+      </div>
+      <div class="nav-item" onclick="showPage('tasks', this)">
+        <span class="nav-icon">✅</span> タスク
+      </div>
+      <div class="nav-item" onclick="showPage('ai', this)">
+        <span class="nav-icon">✨</span> 心幸AIアシスタント
+      </div>
+      <div class="nav-group" id="nav-qm-group">
+        <div class="nav-item nav-parent" id="nav-qm-trigger" onclick="toggleQuickMenuDropdown()">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">クイックメニュー</span>
+          <span class="nav-chevron">▾</span>
+        </div>
+        <div class="nav-dropdown" id="nav-qm-dropdown">
+          <div class="nav-item nav-sub" data-qm="schedule" onclick="showSubPage('schedule', this)">
+            <span class="nav-icon">📅</span> スケジュール
+          </div>
+          <div class="nav-item nav-sub" data-qm="facility" onclick="showSubPage('facility', this)">
+            <span class="nav-icon">🏢</span> 設備予約
+          </div>
+          <div class="nav-item nav-sub" data-qm="meetings" onclick="showSubPage('meetings', this)">
+            <span class="nav-icon">📋</span> 会議議事録
+          </div>
+          <div class="nav-item nav-sub" data-qm="oneonone" onclick="showSubPage('oneonone', this)">
+            <span class="nav-icon">💬</span> 1on1
+          </div>
+          <div class="nav-item nav-sub" data-qm="documents" onclick="showSubPage('documents', this)">
+            <span class="nav-icon">📁</span> 文書管理
+          </div>
+          <div class="nav-item nav-sub" data-qm="webvideo" onclick="showSubPage('webvideo', this)">
+            <span class="nav-icon">🎬</span> Web動画
+          </div>
+          <div class="nav-item nav-sub" data-qm="orgchart" onclick="showSubPage('orgchart', this)">
+            <span class="nav-icon">🏢</span> 組織図
+          </div>
+          <div class="nav-item nav-sub" data-qm="evaluation" onclick="showSubPage('evaluation', this)">
+            <span class="nav-icon">📊</span> 評価
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="nav-item" onclick="showPage('settings', this)">
+        <span class="nav-icon">⚙️</span> 設定
+      </div>
+      <div class="nav-item" onclick="doLogout()">
+        <span class="nav-icon">🚪</span> ログアウト
+      </div>
+    </div>
+  </div>
+
+  <!-- Right column -->
+  <div class="layout-col">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-title" id="page-title">ダッシュボード</div>
+      <div class="topbar-right">
+        <button class="notif-btn" onclick="showPage('notices', document.querySelector('.nav-item:nth-child(3)'))">
+          🔔
+          <span class="notif-badge" id="notif-badge">3</span>
+        </button>
+        <div class="user-chip">
+          <div class="user-avatar">山</div>
+          <span class="user-name">山田 太郎</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pages -->
+    <div class="main-content">
+
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="greeting">2026年7月1日（水）</div>
+
+        <div class="top-cards">
+          <!-- 企業理念 -->
+          <div class="info-card">
+            <div class="card-header">
+              <span class="card-icon">🏛</span>
+              <span class="card-title">企業理念</span>
+            </div>
+            <div class="philosophy-text">心幸と関わる全ての人・会社・心に幸せを与え関わる全ての幸せの向上に貢献する。</div>
+            <div class="philosophy-sub">お役に立てる「心（こころ）」が何よりの「幸（しあわせ）」です。</div>
+          </div>
+
+          <!-- 人事ポリシー -->
+          <div class="info-card">
+            <div class="card-header">
+              <span class="card-icon">👥</span>
+              <span class="card-title">人事ポリシー</span>
+            </div>
+            <ul class="policy-list">
+              <li>常にポジティブで向上心を持ち、積極的に行動し、自己啓発を怠らない人材である。</li>
+              <li>全ての人に敬意を持ち、明るい笑顔でコミュニケーションを向上させることができる人材である。</li>
+              <li>未来を見据え、柔軟性および臨機応変な思考を持ち、かつ社会ルールのもと行動できる人材である。</li>
+            </ul>
+          </div>
+
+          <!-- KGI/KPI -->
+          <div class="info-card">
+            <div class="card-header" style="justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:8px;">
+              <span class="card-icon">🎯</span>
+              <span class="card-title">今期のKGI・KPI</span>
+              </div>
+              <a style="font-size:12px;color:#2563eb;cursor:pointer;" onclick="showPage('kpi', document.querySelector('#sidebar-main-nav .nav-item:nth-child(2)'))">すべて見る ›</a>
+            </div>
+            <table class="kgi-table">
+              <thead>
+                <tr>
+                  <th>指標</th><th>目標</th><th style="text-align:right;">進捗率</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-kgi-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bottom-grid">
+          <!-- お知らせ -->
+          <div class="info-card">
+            <div class="card-header" style="justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="card-icon">📣</span>
+                <span class="card-title">お知らせ</span>
+              </div>
+              <a style="font-size:12px;color:#2563eb;cursor:pointer;" onclick="showPage('notices', document.querySelectorAll('.nav-item')[2])">すべて見る ›</a>
+            </div>
+            <div class="qm-table-wrap">
+              <table class="qm-table qm-table--compact">
+                <thead><tr><th>掲載日</th><th>登録先</th><th>タイトル</th></tr></thead>
+                <tbody id="dashboard-notice-list"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- タスク -->
+          <div class="info-card">
+            <div class="card-header" style="justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="card-icon">✅</span>
+                <span class="card-title">タスク</span>
+              </div>
+              <a style="font-size:12px;color:#2563eb;cursor:pointer;" onclick="showPage('tasks', document.querySelectorAll('.nav-item')[3])">すべて見る ›</a>
+            </div>
+            <div class="qm-table-wrap">
+              <table class="qm-table qm-table--compact">
+                <thead><tr><th>期限日</th><th>タイトル</th><th>優先度</th></tr></thead>
+                <tbody id="dashboard-task-list"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 心幸AIアシスタント -->
+          <div class="info-card" style="display:flex;flex-direction:column;">
+            <div class="card-header">
+              <span class="card-icon">✨</span>
+              <span class="card-title">心幸AIアシスタント</span>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <p style="font-size:12.5px;color:#6b7280;line-height:1.7;margin-bottom:14px;">生成AIの機能が使用できます。業務に関する質問や情報の調査をAIがサポートします。</p>
+              <div style="background:#f0f4ff;border-radius:10px;padding:12px;margin-bottom:14px;">
+                <div style="font-size:12px;color:#374151;line-height:1.6;">
+                  💡 <strong>できること</strong><br>
+                  社内情報の確認、文書の要約、<br>業務相談、データ分析サポート
+                </div>
+              </div>
+              <button class="btn-primary" style="width:100%;padding:10px;font-size:13px;" onclick="showPage('ai', document.querySelectorAll('.nav-item')[4])">
+                ✨ AIアシスタントを開く
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- クイックメニュー -->
+        <div class="info-card">
+          <div class="card-header">
+            <span class="card-icon">⚡</span>
+            <span class="card-title">クイックメニュー</span>
+          </div>
+          <div class="quick-menu-grid">
+            <div class="quick-btn" onclick="showSubPage('schedule')">
+              <span class="qb-icon">📅</span>
+              <span class="qb-label">スケジュール</span>
+            </div>
+            <div class="quick-btn" onclick="showSubPage('facility')">
+              <span class="qb-icon">🏢</span>
+              <span class="qb-label">設備予約</span>
+            </div>
+            <div class="quick-btn" onclick="showSubPage('meetings')">
+              <span class="qb-icon">📋</span>
+              <span class="qb-label">会議議事録</span>
+            </div>
+            <div class="quick-btn" onclick="showSubPage('oneonone')">
+              <span class="qb-icon">💬</span>
+              <span class="qb-label">1on1</span>
+            </div>
+            <div class="quick-btn" onclick="showSubPage('documents')">
+              <span class="qb-icon">📁</span>
+              <span class="qb-label">文書管理</span>
+            </div>
+            <div class="quick-btn" onclick="showSubPage('webvideo')">
+              <span class="qb-icon">🎬</span>
+              <span class="qb-label">Web動画</span>
+            </div>
+            <div class="quick-btn" onclick="showSubPage('orgchart')">
+              <span class="qb-icon">🏢</span>
+              <span class="qb-label">組織図</span>
+            </div>
+            <div class="quick-btn" onclick="showSubPage('evaluation')">
+              <span class="qb-icon">📊</span>
+              <span class="qb-label">評価</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KGI・KPI PAGE （個人：自分のKPIをメンテナンス） -->
+      <div class="page" id="page-kpi">
+
+        <div class="kpi-filter-row">
+          <span class="filter-label">期間</span>
+          <select id="kgi-period-filter" class="kgi-period-select" onchange="onEmpKpiPeriodChange()"></select>
+        </div>
+
+        <!-- 上位目標（参照） -->
+        <div class="kpi-section-card">
+          <div class="kpi-section-head">
+            <div class="kpi-section-title">🏢 会社KGI<span class="ref-note">（参照のみ）</span></div>
+            <button class="btn-ghost" onclick="openModal('goal-detail-modal')">詳細を見る</button>
+          </div>
+          <div class="kpi-flow">
+            <div class="kpi-flow-box">
+              <div class="fb-tag">会社KGI</div>
+              <div class="fb-name" id="emp-kgi-name">売上 100億円</div>
+              <div class="kpi-progress-inline"><span class="pct-text" id="emp-kgi-rate-label">達成率 72%</span><span class="kpi-progress-track" style="flex:1;width:auto;"><span class="kpi-progress-fill" id="emp-kgi-rate-bar" style="width:72%"></span></span></div>
+            </div>
+            <div class="kpi-flow-arrow">→</div>
+            <div class="kpi-flow-box">
+              <div class="fb-tag">部署目標（営業部）</div>
+              <div class="fb-name" id="emp-dept-name">売上 50億円</div>
+              <div class="kpi-progress-inline"><span class="pct-text" id="emp-dept-rate-label">達成率 68%</span><span class="kpi-progress-track" style="flex:1;width:auto;"><span class="kpi-progress-fill" id="emp-dept-rate-bar" style="width:68%"></span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 自分のKPI（新規登録・実績更新） -->
+        <div class="kpi-section-card" id="emp-kpi-panel">
+          <div class="form-locked-note" id="emp-kpi-lock-note">🔒 上位KGIまたは部署目標が確定済みのため、個人KPIは編集できません。</div>
+          <div class="kpi-section-head">
+            <div class="kpi-section-title">🎯 自分のKPI</div>
+            <button class="btn-primary" id="btn-emp-kpi-new" onclick="openEmpKpiNew()">＋ 新規登録</button>
+          </div>
+          <div id="emp-kpi-list-empty" style="display:none;color:#9ca3af;font-size:13px;padding:16px 0;text-align:center;">この期間の個人KPIは未登録です。「＋ 新規登録」から追加してください。</div>
+          <div id="emp-kpi-list"></div>
+            </div>
+          </div>
+
+      <!-- 個人KPI 新規登録モーダル -->
+      <div class="modal-overlay" id="kpi-modal-new">
+        <div class="modal-box">
+          <div class="modal-head"><div class="modal-title">個人KPI 新規登録</div><button class="modal-close" onclick="closeModal('kpi-modal-new')">×</button></div>
+          <div class="nf-help" style="margin:0 0 14px;">選択中の期間（上位KGI）に紐づく個人KPIを登録します。</div>
+          <div class="modal-field"><label>KPI名<span style="color:#ef4444;">*</span></label><input type="text" id="emp-new-name" placeholder="例：新規契約数"></div>
+          <div class="modal-field"><label>指標</label><input type="text" id="emp-new-metric" value="件数" placeholder="例：件数"></div>
+          <div class="modal-row">
+            <div class="modal-field"><label>目標値（数値のみ）<span style="color:#ef4444;">*</span></label><input type="number" id="emp-new-target" value="20"></div>
+            <div class="modal-field"><label>単位</label><input type="text" id="emp-new-unit" value="件"></div>
+          </div>
+          <div class="modal-field"><label>説明</label><textarea class="grow-textarea" id="emp-new-desc" data-grow-min="72" rows="3" placeholder="目標の背景や達成方針を入力"></textarea></div>
+          <div class="modal-actions"><button class="btn-cancel" onclick="closeModal('kpi-modal-new')">キャンセル</button><button class="btn-save" id="btn-emp-kpi-new-save" onclick="saveEmpKpiNew()">登録する</button></div>
+        </div>
+      </div>
+
+      <!-- 個人KPI 実績更新モーダル -->
+      <div class="modal-overlay" id="kpi-modal-actual">
+        <div class="modal-box">
+          <div class="modal-head"><div class="modal-title">個人KPI 実績を更新</div><button class="modal-close" onclick="closeModal('kpi-modal-actual')">×</button></div>
+          <div class="nf-help" style="margin:0 0 14px;">目標の構成変更はできません。ここでは日々の実績値のみ更新できます（ステータスは達成率から自動判定）。</div>
+          <div class="modal-field"><label>KPI名</label><input type="text" id="emp-act-name" readonly style="background:#f9fafb;"></div>
+          <div class="modal-row">
+            <div class="modal-field"><label>目標値</label><input type="text" id="emp-act-target" readonly style="background:#f9fafb;"></div>
+            <div class="modal-field"><label>単位</label><input type="text" id="emp-act-unit" readonly style="background:#f9fafb;"></div>
+          </div>
+          <div class="modal-field"><label>現在実績（数値のみ）</label><input type="number" id="emp-act-actual" oninput="calcEmpActualRate()"></div>
+          <div class="modal-calc"><span class="calc-label">達成率（自動算出）</span><span class="calc-value" id="emp-act-rate">80%</span></div>
+          <div class="modal-actions"><button class="btn-cancel" onclick="closeModal('kpi-modal-actual')">キャンセル</button><button class="btn-save" id="btn-emp-kpi-act-save" onclick="saveEmpKpiActual()">保存する</button></div>
+        </div>
+      </div>
+
+      <!-- 上位目標詳細 モーダル（参照） -->
+      <div class="modal-overlay" id="goal-detail-modal">
+        <div class="modal-box">
+          <div class="modal-head"><div class="modal-title">上位目標の詳細</div><button class="modal-close" onclick="closeModal('goal-detail-modal')">×</button></div>
+          <div class="fb-tag" style="font-size:11px;color:#6b7280;margin-bottom:4px;">会社KGI</div>
+          <div class="kpi-goal-name" style="margin-top:0;">売上 100億円</div>
+          <div class="kpi-metrics" style="gap:24px;margin-bottom:18px;">
+            <div class="kpi-metric"><div class="m-label">目標値</div><div class="m-value">100億円</div></div>
+            <div class="kpi-metric"><div class="m-label">実績値</div><div class="m-value">72億円</div></div>
+            <div class="kpi-metric"><div class="m-label">達成率</div><div class="m-value" style="color:#45B035;">72%</div></div>
+          </div>
+          <div class="fb-tag" style="font-size:11px;color:#6b7280;margin-bottom:4px;">部署目標（営業部）</div>
+          <div class="kpi-goal-name" style="margin-top:0;">売上 50億円</div>
+          <div class="kpi-metrics" style="gap:24px;">
+            <div class="kpi-metric"><div class="m-label">目標値</div><div class="m-value">50億円</div></div>
+            <div class="kpi-metric"><div class="m-label">実績値</div><div class="m-value">34億円</div></div>
+            <div class="kpi-metric"><div class="m-label">達成率</div><div class="m-value" style="color:#45B035;">68%</div></div>
+          </div>
+          <div class="modal-actions"><button class="btn-save" onclick="closeModal('goal-detail-modal')">閉じる</button></div>
+        </div>
+      </div>
+
+      <!-- お知らせ PAGE （社員：受信・確認のみ。作成・編集はできません） -->
+      <div class="page" id="page-notices">
+
+        <div class="content-card">
+          <div class="qm-table-wrap">
+            <table class="qm-table inbox-table">
+              <thead><tr><th class="col-period">掲載期間</th><th class="col-cat">登録先</th><th>タイトル</th><th class="col-att">添付</th><th class="col-action">アクション</th></tr></thead>
+              <tbody id="inbox-list-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- お知らせ詳細 モーダル -->
+      <div class="modal-overlay" id="notice-detail-modal">
+        <div class="modal-box">
+          <div class="modal-head"><div class="modal-title">お知らせ詳細</div><button class="modal-close" onclick="closeModal('notice-detail-modal')">×</button></div>
+          <div class="nf-help" id="nd-meta" style="margin:0 0 8px;color:#9ca3af;font-size:11px;">掲載期間：2026/05/15 〜 2026/05/31 ／ 作成者：人事部</div>
+          <div class="kpi-goal-name" style="margin-top:0;font-size:18px;" id="nd-title">システムメンテナンスのお知らせ</div>
+          <div class="notice-full-body" id="nd-body" style="margin-bottom:16px;">2026年5月20日（月）午前2時〜5時にシステムメンテナンスを実施します。この間、本システムはご利用いただけません。ご不便をおかけして申し訳ありません。</div>
+          <div class="nf-help" id="nd-attach" style="margin:0;color:#2563eb;cursor:pointer;">📎 添付ファイル：メンテナンス詳細.txt（クリックでダウンロード）</div>
+          <div class="modal-actions">
+            <button class="check-btn" id="nd-confirm" onclick="confirmFromModal()">確認する</button>
+            <button class="btn-outline" onclick="closeModal('notice-detail-modal')">閉じる</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TASKS PAGE -->
+      <div class="page" id="page-tasks">
+        <div class="task-admin-layout">
+
+          <!-- 左：タスク一覧 -->
+          <div class="task-list-panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+              <div class="panel-title" style="margin:0;">タスク一覧</div>
+              <button class="btn-primary" style="padding:6px 14px;font-size:12.5px;" onclick="taskNewForm()">＋ 新規作成</button>
+          </div>
+            <div class="task-list-meta">
+              <span id="task-count-label">全 7 件</span>
+            </div>
+            <div class="qm-table-wrap">
+              <table class="qm-table task-mng-table">
+                <thead><tr><th class="col-done">完了</th><th class="col-due">期限日</th><th>タイトル</th><th class="col-pri">優先度</th><th class="col-action">アクション</th></tr></thead>
+                <tbody id="task-mng-list"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 右：タスク新規作成 -->
+          <div class="task-form-panel" id="task-form-panel">
+            <button type="button" class="btn-outline mng-back-btn" onclick="taskMngShowListView()">一覧に戻る</button>
+            <div class="panel-title" id="task-form-title">タスク新規作成</div>
+
+            <div class="nf-row">
+              <div class="nf-label">タイトル<span class="req">必須</span></div>
+              <div class="nf-field">
+                <input type="text" id="tf-title" maxlength="100" placeholder="タイトルを入力（100文字以内）" oninput="document.getElementById('tf-title-count').textContent=this.value.length">
+                <div class="nf-count"><span id="tf-title-count">0</span> / 100文字</div>
+              </div>
+            </div>
+
+            <div class="nf-row">
+              <div class="nf-label">期限日<span class="req">必須</span></div>
+              <div class="nf-field">
+                <input type="date" id="tf-due">
+                <div class="nf-help">このタスクをいつまでに実行するかの日付を入力してください。</div>
+              </div>
+            </div>
+
+            <div class="nf-row">
+              <div class="nf-label">優先度<span class="req">必須</span></div>
+              <div class="nf-field">
+                <div class="nf-radio-group">
+                  <label class="nf-radio"><input type="radio" name="tf-priority" value="高"> <span class="tmng-pri tmng-pri-high">高</span></label>
+                  <label class="nf-radio"><input type="radio" name="tf-priority" value="中" checked> <span class="tmng-pri tmng-pri-mid">中</span></label>
+                  <label class="nf-radio"><input type="radio" name="tf-priority" value="低"> <span class="tmng-pri tmng-pri-low">低</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="nf-row">
+              <div class="nf-label">内容</div>
+              <div class="nf-field">
+                <textarea id="tf-body" maxlength="200" placeholder="内容を入力（200文字以内・省略可）" oninput="document.getElementById('tf-body-count').textContent=this.value.length" style="min-height:100px;"></textarea>
+                <div class="nf-count"><span id="tf-body-count">0</span> / 200文字</div>
+              </div>
+            </div>
+
+            <div class="nf-row">
+              <div class="nf-label">添付ファイル</div>
+              <div class="nf-field">
+                <input type="file" id="tf-file" style="display:none" onchange="taskFileSelected()">
+                <button class="nf-btn-select" onclick="document.getElementById('tf-file').click()">ファイルを選択</button>
+                <span class="nf-help" id="tf-file-label" style="margin-left:8px;">選択されていません</span>
+                <div class="nf-help">添付するとダッシュボードのタスクに📎が表示されます。</div>
+              </div>
+            </div>
+
+            <div class="nf-actions">
+              <button class="btn-outline" onclick="taskCancel()">キャンセル</button>
+              <button class="btn-save" onclick="taskSave()">保存する</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- タスク詳細モーダル -->
+      <div class="modal-overlay" id="task-detail-modal">
+        <div class="modal-box">
+          <div class="modal-head"><div class="modal-title">タスク詳細</div><button class="modal-close" onclick="closeModal('task-detail-modal')">×</button></div>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;">
+            <span id="td-pri-badge" class="tmng-pri">中</span>
+            <span style="font-size:12px;color:#9ca3af;" id="td-due-label"></span>
+          </div>
+          <div style="font-size:17px;font-weight:700;color:#1a2a6c;margin-bottom:12px;" id="td-title"></div>
+          <div style="font-size:13.5px;color:#374151;line-height:1.7;margin-bottom:16px;white-space:pre-wrap;" id="td-body"></div>
+          <div id="td-attach" style="display:none;font-size:13px;color:#2563eb;cursor:pointer;margin-bottom:16px;" onclick="taskDownloadFromDetail()">📎 添付ファイル：<span id="td-attach-name"></span>（クリックでダウンロード）</div>
+          <div class="modal-actions">
+            <button class="btn-save" id="td-complete-btn" onclick="taskCompleteFromDetail()">完了</button>
+            <button class="btn-outline" onclick="closeModal('task-detail-modal')">閉じる</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK MENU PAGE -->
+      <div class="page" id="page-quickmenu">
+
+        <!-- Sub: schedule -->
+        <div id="sub-schedule" style="display:none"></div>
+
+        <!-- Sub: facility reservation -->
+        <div id="sub-facility" style="display:none"></div>
+
+        <!-- Sub: meetings -->
+        <div id="sub-meetings" style="display:none">
+          <div class="qm-layout">
+            <div class="qm-list-panel">
+              <div class="qm-panel-head">
+                <div class="panel-title" style="margin:0">会議一覧</div>
+                <button type="button" class="btn-primary qm-new-btn qm-manage-only" onclick="meetingNew()">＋ 新規作成</button>
+              </div>
+              <div class="qm-table-wrap">
+                <table class="qm-table meeting-table">
+                  <thead><tr><th class="col-datetime">開催日時</th><th>議題 / 概要</th><th class="col-author">作成者</th><th class="col-action">アクション</th></tr></thead>
+                  <tbody id="mtg-list-tbody"></tbody>
+                </table>
+              </div>
+              <div class="qm-list-foot"><span id="mtg-count-label">全 0 件</span></div>
+            </div>
+            <div class="qm-detail-panel">
+              <div id="mtg-detail-content">
+                <div class="qm-detail-head">
+                  <button type="button" class="btn-outline qm-back-list-btn" id="mtg-back-list-btn" style="display:none" onclick="meetingShowListView()">一覧に戻る</button>
+                  <div class="qm-detail-actions qm-manage-only" id="mtg-detail-actions-view">
+                    <button type="button" class="btn-info" onclick="meetingSetEditMode(true)">編集</button>
+                    <button type="button" class="btn-danger" onclick="meetingDelete()">削除</button>
+                  </div>
+                  <div class="qm-detail-actions qm-manage-only" id="mtg-detail-actions-edit" style="display:none">
+                    <button type="button" class="btn-outline" onclick="meetingCancelEdit()">キャンセル</button>
+                    <button type="button" class="btn-save" onclick="meetingSave()">保存する</button>
+                  </div>
+                </div>
+                <div class="qm-detail-title" id="mtg-form-title">議事録新規作成</div>
+                <div class="nf-row">
+                  <div class="nf-label">開催日時<span class="req">必須</span></div>
+                  <div class="nf-field">
+                    <div class="qm-inline-datetime">
+                      <input type="date" id="mtg-d-start" disabled>
+                      <input type="time" id="mtg-t-start" disabled>
+                      <span>〜</span>
+                      <input type="date" id="mtg-d-end" disabled>
+                      <input type="time" id="mtg-t-end" disabled>
+                    </div>
+                  </div>
+                </div>
+                <div class="nf-row">
+                  <div class="nf-label">場所</div>
+                  <div class="nf-field">
+                    <div class="qm-facility-row">
+                      <button type="button" class="qm-facility-btn qm-mtg-edit-only" id="mtg-facility-btn" style="display:none">＋ 🏢 利用設備</button>
+                      <span class="qm-facility-selected is-empty" id="mtg-facility-label">—</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="nf-row">
+                  <div class="nf-label">議題<span class="req">必須</span></div>
+                  <div class="nf-field"><input type="text" id="mtg-title" disabled placeholder="議題を入力"></div>
+                </div>
+                <div class="nf-row">
+                  <div class="nf-label">概要</div>
+                  <div class="nf-field"><textarea class="grow-textarea" id="mtg-summary" data-grow-min="80" rows="3" disabled placeholder="会議の概要を入力"></textarea></div>
+                </div>
+                <div class="nf-row">
+                  <div class="nf-label">参加者</div>
+                  <div class="nf-field">
+                    <table class="qm-sub-table">
+                      <thead><tr><th>氏名</th><th>所属</th><th>役割</th><th style="width:36px"></th></tr></thead>
+                      <tbody id="mtg-participants-tbody"></tbody>
+                    </table>
+                    <button type="button" class="qm-add-row-btn qm-mtg-edit-only" style="display:none" onclick="meetingAddParticipant()">＋ 参加者を追加</button>
+                  </div>
+                </div>
+                <div class="nf-row">
+                  <div class="nf-label">資料（添付）</div>
+                  <div class="nf-field">
+                    <div class="qm-file-zone qm-mtg-edit-only" style="display:none" onclick="document.getElementById('mtg-file-input').click()">ファイルを選択 またはドラッグ＆ドロップ</div>
+                    <input type="file" id="mtg-file-input" style="display:none" multiple onchange="meetingFileSelected()">
+                    <div class="qm-file-list" id="mtg-file-list"></div>
+                  </div>
+                </div>
+                <div class="nf-row">
+                  <div class="nf-label">議題・検討<br>内容一覧</div>
+                  <div class="nf-field">
+                    <table class="qm-sub-table qm-agenda-table">
+                      <thead><tr><th class="mtg-col-num">#</th><th class="mtg-col-topic">検討・質問事項</th><th class="mtg-col-response">対応策・回答・確認事項</th><th class="mtg-col-owner">担当</th></tr></thead>
+                      <tbody id="mtg-agenda-tbody"></tbody>
+                    </table>
+                    <button type="button" class="qm-add-row-btn qm-mtg-edit-only" style="display:none" onclick="meetingAddAgendaRow()">＋ 項目を追加</button>
+                  </div>
+                </div>
+                <div class="qm-detail-foot">
+                  <span id="mtg-updated-at">更新日：—</span>
+                  <span id="mtg-updated-by">更新者：—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub: documents -->
+        <div id="sub-documents" style="display:none">
+          <div class="doc-page-wrap">
+            <div class="doc-page-head">
+              <div class="panel-title" style="margin:0;">📁 文書管理</div>
+            </div>
+            <div class="doc-layout">
+              <div class="doc-folder-panel">
+                <div class="doc-folder-toolbar">
+                  <button type="button" title="フォルダ作成" onclick="docCreateFolder()">＋ 作成</button>
+                  <button type="button" title="フォルダ名変更" onclick="docRenameFolder()">✎ 変更</button>
+                  <button type="button" title="フォルダ削除" onclick="docDeleteFolder()">🗑 削除</button>
+                </div>
+              <div class="doc-folder-head">フォルダ</div>
+              <div class="doc-folder-tree" id="doc-folder-tree"></div>
+            </div>
+            <div class="doc-main">
+              <div class="doc-breadcrumb-bar" id="doc-breadcrumb">文書管理 &gt; 規程・社内ルール</div>
+
+              <div id="doc-view-list" class="doc-view-panel">
+                <div class="doc-toolbar">
+                  <div class="doc-search-wrap">
+                    <input type="text" id="doc-search" placeholder="文書名・コメント・添付ファイル名を含む文書を表示します" oninput="renderDocList()">
+                    <button type="button" onclick="renderDocList()">検索</button>
+                  </div>
+                </div>
+                <div class="doc-table-wrap">
+                  <table class="doc-table">
+                    <thead>
+                      <tr>
+                        <th style="width:36px"><input type="checkbox" id="doc-select-all" onchange="docToggleSelectAll(this.checked)"></th>
+                        <th>文書名</th>
+                        <th style="width:110px">所有者</th>
+                        <th style="width:170px">最終更新日時</th>
+                      </tr>
+                    </thead>
+                    <tbody id="doc-list-tbody"></tbody>
+                  </table>
+                </div>
+                <div class="doc-list-foot">
+                  <div class="doc-foot-actions">
+                    <button type="button" class="doc-action-btn primary" onclick="docShowCreate()">＋ 文書の作成</button>
+                    <button type="button" class="doc-action-btn danger" onclick="docDeleteSelected()">削除</button>
+                  </div>
+                  <span id="doc-count-label">全 0 件</span>
+                </div>
+              </div>
+
+              <div id="doc-view-create" class="doc-view-panel" style="display:none">
+                <div class="doc-sub-back"><button type="button" onclick="docShowList()">← 一覧に戻る</button></div>
+                <div class="doc-form-wrap">
+                  <div class="doc-form-card">
+                    <div class="doc-form-row">
+                      <label>文書名<span style="color:#ef4444;margin-left:4px">*</span></label>
+                      <input type="text" id="doc-create-name" placeholder="文書名を入力">
+                    </div>
+                    <div class="doc-form-row">
+                      <label>保存フォルダ<span style="color:#ef4444;margin-left:4px">*</span></label>
+                      <select id="doc-create-folder"></select>
+                    </div>
+                    <div class="doc-form-row">
+                      <label>ファイル<span style="color:#ef4444;margin-left:4px">*</span></label>
+                      <div>
+                        <div class="doc-form-file">
+                          <button type="button" class="doc-action-btn" onclick="docCreatePickFile()">ファイルを選択</button>
+                          <span class="doc-form-file-name" id="doc-create-file-label">未選択</span>
+                        </div>
+                        <input type="file" id="doc-create-file" class="doc-upload-input" onchange="docCreateFileChanged(this)">
+                      </div>
+                    </div>
+                    <div class="doc-form-row">
+                      <label>コメント</label>
+                      <textarea id="doc-create-comment" placeholder="コメントを入力（任意）"></textarea>
+                    </div>
+                    <div class="doc-form-actions">
+                      <button type="button" class="doc-action-btn" onclick="docShowList()">キャンセル</button>
+                      <button type="button" class="doc-action-btn primary" onclick="docSubmitCreate()">登録</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="doc-view-detail" class="doc-view-panel" style="display:none">
+                <div class="doc-sub-back"><button type="button" onclick="docShowList()">← 一覧に戻る</button></div>
+                <div class="doc-detail-wrap">
+                  <div class="doc-detail-card">
+                    <div class="doc-detail-top">
+                      <div></div>
+                      <div class="doc-detail-links">
+                        <a onclick="alert('共有（デモ）')">🔗 共有</a>
+                        <a onclick="alert('キャビネット（デモ）')">📂 キャビネット</a>
+                      </div>
+                    </div>
+                    <div class="doc-detail-row"><div class="doc-detail-label">文書名</div><div class="doc-detail-value" id="doc-d-name"></div></div>
+                    <div class="doc-detail-row"><div class="doc-detail-label">保存フォルダ</div><div class="doc-detail-value"><span class="doc-detail-folder-link" id="doc-d-folder" onclick="docDetailGoFolder()"></span></div></div>
+                    <div class="doc-detail-row">
+                      <div class="doc-detail-label">ファイル</div>
+                      <div class="doc-detail-value doc-file-section">
+                        <span class="doc-batch-dl" onclick="docDownloadCurrent()">📥 ファイルの一括ダウンロード</span>
+                        <div class="doc-file-box" id="doc-d-file-box"></div>
+                      </div>
+                    </div>
+                    <div class="doc-detail-row"><div class="doc-detail-label">コメント</div><div class="doc-detail-value" id="doc-d-comment"></div></div>
+                    <div class="doc-meta-grid">
+                      <div class="doc-detail-row"><div class="doc-detail-label">登録日時</div><div class="doc-detail-value" id="doc-d-registered"></div></div>
+                      <div class="doc-detail-row"><div class="doc-detail-label">最終更新日時</div><div class="doc-detail-value" id="doc-d-updated"></div></div>
+                      <div class="doc-detail-row"><div class="doc-detail-label">登録者</div><div class="doc-detail-value" id="doc-d-registrant"></div></div>
+                      <div class="doc-detail-row"><div class="doc-detail-label">所有者</div><div class="doc-detail-value" id="doc-d-owner"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <!-- Sub: web video -->
+        <div id="sub-webvideo" style="display:none">
+          <div class="content-card">
+            <div class="card-header"><span class="card-icon">🎬</span><span class="card-title">Web動画</span></div>
+            <div class="video-section-label">視聴可能な動画</div>
+            <div class="video-grid" id="webvideo-view-grid"></div>
+            <div id="webvideo-view-empty" style="display:none;color:#9ca3af;text-align:center;padding:32px;font-size:13px;">視聴可能な動画はありません</div>
+          </div>
+          <div class="modal-overlay" id="wv-player-modal">
+            <div class="modal-box wv-player-box">
+              <div class="modal-head"><div class="modal-title" id="wv-player-title">動画再生</div><button type="button" class="modal-close" onclick="wvClosePlayer()">×</button></div>
+              <video id="wv-player-video" class="wv-player-video" controls playsinline></video>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub: 1on1 -->
+        <div id="sub-oneonone" style="display:none">
+          <div class="qm-layout">
+            <div class="qm-list-panel">
+              <div class="qm-panel-head">
+                <div class="panel-title" style="margin:0" id="oon-list-title">自分の1on1一覧（部下として参加した1on1）</div>
+                <button type="button" class="btn-primary qm-new-btn qm-oon-manage-only" onclick="oneOnOneNew()">＋ 新規作成</button>
+          </div>
+              <div class="qm-search-row">
+        </div>
+              <div class="qm-table-wrap">
+                <table class="qm-table oneonone-table">
+                  <thead><tr><th class="col-datetime">実施日</th><th class="col-person">上司</th><th class="col-status">ステータス</th><th class="col-action">アクション</th></tr></thead>
+                  <tbody id="oon-list-tbody"></tbody>
+                </table>
+                    </div>
+              <div class="qm-list-foot"><span id="oon-count-label">全 0 件</span></div>
+                    </div>
+            <div class="qm-detail-panel">
+              <div id="oon-create-panel" class="qm-oon-manage-only">
+                <div class="qm-detail-head">
+                  <button type="button" class="btn-outline qm-back-list-btn" onclick="oneOnOneShowListView()">一覧に戻る</button>
+                  <div class="qm-detail-actions">
+                    <button type="button" class="btn-outline" onclick="oneOnOneShowListView()">キャンセル</button>
+                    <button type="button" class="btn-save" onclick="oneOnOneCreate()">作成する</button>
+                  </div>
+                </div>
+                <div class="qm-detail-title">1on1新規作成</div>
+                <div class="nf-row">
+                  <div class="nf-label">部下<span class="req">必須</span></div>
+                  <div class="nf-field"><select id="oon-create-member"></select></div>
+                </div>
+                <div class="nf-row">
+                  <div class="nf-label">実施日時<span class="req">必須</span></div>
+                  <div class="nf-field">
+                    <div class="qm-inline-datetime">
+                      <input type="date" id="oon-create-date">
+                      <input type="time" id="oon-create-t-start" value="10:00">
+                      <span>〜</span>
+                      <input type="time" id="oon-create-t-end" value="10:30">
+                    </div>
+                  </div>
+                </div>
+                <div class="nf-row">
+                  <div class="nf-label">場所</div>
+                  <div class="nf-field">
+                    <div class="qm-facility-row">
+                      <button type="button" class="qm-facility-btn" id="oon-create-facility-btn">＋ 🏢 利用設備</button>
+                      <span class="qm-facility-selected is-empty" id="oon-create-facility-label">—</span>
+                    </div>
+                    <input type="hidden" id="oon-create-place">
+                  </div>
+                </div>
+              </div>
+              <div class="qm-empty-detail" id="oon-detail-empty" style="display:none">一覧から1on1を選択してください。</div>
+              <div id="oon-detail-content" style="display:none">
+                <div class="qm-detail-head">
+                  <button type="button" class="btn-outline qm-back-list-btn" onclick="oneOnOneShowListView()">一覧に戻る</button>
+                  <div class="qm-detail-actions qm-oon-manage-only" id="oon-detail-actions-view">
+                    <button type="button" class="btn-info" onclick="oneOnOneSetEditMode(true)">編集</button>
+              </div>
+                  <div class="qm-detail-actions qm-oon-manage-only" id="oon-detail-actions-edit" style="display:none">
+                    <button type="button" class="btn-outline" onclick="oneOnOneCancelEdit()">キャンセル</button>
+                    <button type="button" class="btn-save" onclick="oneOnOneSave()">保存する</button>
+                  </div>
+                </div>
+                <div class="qm-detail-title">1on1詳細<span class="qm-ref-tag" id="oon-detail-tag">（参照のみ）</span></div>
+                <div class="qm-meta-grid">
+                  <div class="qm-meta-label">実施日</div><div class="qm-meta-value" id="oon-d-datetime">—</div>
+                  <div class="qm-meta-label">場所</div><div class="qm-meta-value" id="oon-d-place">—</div>
+                  <div class="qm-meta-label">上司</div><div class="qm-meta-value" id="oon-d-boss">—</div>
+                  <div class="qm-meta-label">部下</div><div class="qm-meta-value" id="oon-d-member">—</div>
+                </div>
+                <div class="qm-section-block">
+                  <div class="qm-section-head">😊 ポジティブ確認</div>
+                  <div class="qm-section-body oon-view-field" id="oon-d-positive"></div>
+                  <textarea class="oon-section-textarea grow-textarea oon-edit-field" id="oon-e-positive" data-grow-min="72" style="display:none" placeholder="ポジティブな点を記録"></textarea>
+                </div>
+                <div class="qm-section-block">
+                  <div class="qm-section-head">🚩 課題共有</div>
+                  <div class="qm-section-body oon-view-field" id="oon-d-issues"></div>
+                  <textarea class="oon-section-textarea grow-textarea oon-edit-field" id="oon-e-issues" data-grow-min="72" style="display:none" placeholder="課題・懸念点を記録"></textarea>
+                </div>
+                <div class="qm-section-block">
+                  <div class="qm-section-head">👣 次の一歩</div>
+                  <div class="qm-section-body oon-view-field" id="oon-d-next"></div>
+                  <textarea class="oon-section-textarea grow-textarea oon-edit-field" id="oon-e-next" data-grow-min="72" style="display:none" placeholder="次のアクションを記録"></textarea>
+                </div>
+                <div class="qm-section-block">
+                  <div class="qm-section-head">📊 進捗の確認</div>
+                  <div class="qm-section-body oon-view-field" id="oon-d-progress"></div>
+                  <textarea class="oon-section-textarea grow-textarea oon-edit-field" id="oon-e-progress" data-grow-min="72" style="display:none" placeholder="進捗状況を記録"></textarea>
+                </div>
+                <div class="qm-section-block">
+                  <div class="qm-section-head">📝 その他<span class="req" style="margin-left:4px;">必須</span></div>
+                  <div class="qm-section-body oon-view-field" id="oon-d-other"></div>
+                  <textarea class="oon-section-textarea grow-textarea oon-edit-field" id="oon-e-other" data-grow-min="72" style="display:none" placeholder="その他の共有事項を記録"></textarea>
+                </div>
+                <div class="qm-detail-foot">
+                  <span id="oon-updated-at">更新日：—</span>
+                  <span id="oon-updated-by">更新者：—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub: org chart (view only) -->
+        <div id="sub-orgchart" style="display:none">
+          <div class="oc-builder oc-readonly" id="oc-builder" data-oc-readonly="1">
+            <div class="oc-header">
+              <div class="oc-header-title-row">
+                <h2>🏢 組織図</h2>
+                <select id="oc-chart-select" class="oc-chart-select" title="表示する組織図"></select>
+              </div>
+            </div>
+            <div class="oc-workspace">
+              <div class="oc-canvas-area" id="oc-canvas">
+                <div id="oc-chart-container">
+                  <svg id="oc-lines"></svg>
+            </div>
+                <div class="oc-zoom-controls">
+                  <button type="button" class="oc-zoom-btn" id="oc-zoom-in">+</button>
+                  <button type="button" class="oc-zoom-btn" id="oc-zoom-out">−</button>
+                  <button type="button" class="oc-zoom-btn" id="oc-zoom-reset">⊡</button>
+          </div>
+            </div>
+          </div>
+            <div class="oc-status-bar">
+              <span>社員: <b id="oc-stat-people">0</b></span>
+              <span>Zoom: <b id="oc-stat-zoom">100%</b></span>
+              <span style="margin-left:auto;color:#c5cbdc">ドラッグで移動 · Ctrl+スクロールでズーム</span>
+          </div>
+        </div>
+        </div>
+
+        <!-- Sub: evaluation -->
+        <div id="sub-evaluation" style="display:none"></div>
+      </div>
+
+      <!-- AI PAGE -->
+      <div class="page" id="page-ai">
+
+        <div class="content-card">
+          <div class="ai-chat-area" id="ai-chat">
+            <div style="color:#6b7280;font-size:13px;">こんにちは！心幸AIアシスタントです。<br>業務に関することや社内情報についてお気軽にご質問ください。</div>
+          </div>
+          <div class="ai-input-row">
+            <input type="text" id="ai-input" placeholder="質問を入力してください..." onkeydown="if(event.key==='Enter')sendAI()">
+            <button class="btn-primary" onclick="sendAI()">送信</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS PAGE -->
+      <div class="page" id="page-settings">
+        <div class="content-card">
+          <div class="settings-section">
+            <h3>パスワード変更</h3>
+            <div class="settings-row">
+              <label>現在のパスワード</label>
+              <input type="password" placeholder="現在のパスワード">
+            </div>
+            <div class="settings-row">
+              <label>新しいパスワード</label>
+              <input type="password" placeholder="新しいパスワード">
+            </div>
+            <div class="settings-row">
+              <label>確認</label>
+              <input type="password" placeholder="もう一度入力">
+            </div>
+            <button class="btn-primary">変更する</button>
+          </div>
+          <hr style="border:none;border-top:1px solid #f3f4f6;margin:20px 0;">
+          <div class="settings-section">
+            <h3>プロフィール写真</h3>
+            <div style="display:flex;align-items:center;gap:20px;">
+              <div style="width:60px;height:60px;background:#2563eb;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:700;">山</div>
+              <button class="btn-primary">写真を変更</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main-content -->
+  </div><!-- /layout-col -->
+</div><!-- /app-screen -->
+
+<script src="js/auto-grow-textarea.js"></script>
+<script src="js/shinko-growth-employee.js"></script>
+<script src="js/evaluation-bonus-system.js"></script>
+<script src="js/evaluation-system.js"></script>
+<script src="js/meeting-participant-picker.js"></script>
+<script src="js/meeting-facility-picker.js"></script>
+<script src="js/orgchart-builder.js?v=25"></script>
+<script src="js/quick-schedule.js"></script>
+<script src="js/doc-folder-modals.js"></script>
+</body>
+</html>
+
+
